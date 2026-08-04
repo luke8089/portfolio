@@ -858,6 +858,47 @@ article { display: none; }
 
         .clients-item img:hover { filter: grayscale(0);}
 
+/* Continuous marquee scroll for client logos */
+.clients-marquee {
+    margin: 0 -15px;
+    padding: 25px 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.clients-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: clientsScroll 40s linear infinite;
+    will-change: transform;
+}
+
+.clients-marquee:hover .clients-track {
+    animation-play-state: paused;
+}
+
+/* Override carousel sizing/fade for marquee items */
+.clients-track .clients-item {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 160px;
+    margin-right: 40px;
+    scroll-snap-align: none;
+    animation: none;
+}
+
+/* Move the whole track left by exactly one full set (half of the duplicated track) */
+@keyframes clientsScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients-track { animation: none; }
+}
+
 /*RESUME*/
 
 .article-title { margin-bottom: 30px; }

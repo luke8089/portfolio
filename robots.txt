@@ -4,11 +4,15 @@
 User-agent: *
 Allow: /
 
+# Explicitly welcome the major crawlers with no delay for fast indexing
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 # Sitemap location
 Sitemap: https://meiteikiniedwin.tech/sitemap.xml
-
-# Crawl delay (optional, helps prevent server overload)
-Crawl-delay: 10
 
 # Disallow crawling of specific directories (if any)
 # Uncomment and add paths you don't want indexed:

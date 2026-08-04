@@ -1,3 +1,6 @@
+# Image optimization backups (local safety copies, not for deploy)
+images/_originals_backup/
+
 # Dependencies
 node_modules/
 npm-debug.log*
