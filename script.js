@@ -56,6 +56,10 @@ const filterFunc = function (selectedValue) {
             filterItems[i].classList.remove('active');
         }
     }
+
+    // Items hidden by a filter are display:none, so they never trip the reveal
+    // observer. Without this they come back at opacity:0 and look missing.
+    if (typeof revealInViewport === 'function') revealInViewport();
 }
 
 //Enabling filter button for larger screens 
@@ -388,11 +392,35 @@ document.addEventListener('visibilitychange', function() {
 });
 
 // Service Worker Registration for PWA
+// A stale worker used to pin returning visitors to an old copy of the site, so
+// this now actively pulls updates and reloads once when a new version is ready.
 if ('serviceWorker' in navigator) {
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+    });
+
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
             .then(registration => {
                 console.log('Service Worker registered successfully:', registration.scope);
+
+                // Ask the browser to re-check sw.js on every load.
+                registration.update();
+
+                registration.addEventListener('updatefound', () => {
+                    const incoming = registration.installing;
+                    if (!incoming) return;
+                    incoming.addEventListener('statechange', () => {
+                        // A new worker is ready and an old one is in charge -> swap now.
+                        if (incoming.state === 'installed' && navigator.serviceWorker.controller) {
+                            incoming.postMessage('SKIP_WAITING');
+                        }
+                    });
+                });
             })
             .catch(error => {
                 console.log('Service Worker registration failed:', error);

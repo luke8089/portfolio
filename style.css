@@ -1078,7 +1078,7 @@ article { display: none; }
 .project-img {
     position: relative;
     width: 100%;
-    height: 200px;
+    aspect-ratio: 16 / 9;
     border-radius: 16px;
     overflow: hidden;
     margin-bottom: 15px;
@@ -1177,7 +1177,7 @@ article { display: none; }
 
 .blog-banner-box {
     width: 100%;
-    height: 200px;
+    aspect-ratio: 16 / 9;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -1330,7 +1330,7 @@ textarea.form-input {
 @media (min-width: 450px) {
     .clients-item { min-width: calc(33.33% - 10px); }
 
-    .project-img, .blog-banner-box { height: auto; }
+    /* height handled by aspect-ratio on .project-img / .blog-banner-box */
 }
 
 @media (min-width: 580px) {
@@ -1652,7 +1652,7 @@ textarea.form-input {
 
     .project-list { grid-template-columns: repeat(3, 1fr); }
 
-    .blog-banner-box { height: 230px; }
+    /* .blog-banner-box keeps its 16:9 aspect-ratio here */
 }
 
 @media (min-width: 1250px) {

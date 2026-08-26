@@ -6,7 +6,7 @@ LinkedIn: https://www.linkedin.com/in/edwin-meiteikini-6696a628b
 GitHub: https://github.com/luke8089
 
 /* SITE */
-Last update: 2026/01/23
+Last update: 2026/08/26
 Standards: HTML5, CSS3, JavaScript ES6+
 Components: PWA, Service Worker, Dark Mode
 Software: VS Code, Git, GitHub
