@@ -125,7 +125,7 @@ Update blog posts in the Blog section of `index.html`
 - **Phone**: +254 746 075 436 / +254 751 277 637
 - **Location**: Nairobi, Kenya
 - **Website**: [meiteikiniedwin.tech](https://meiteikiniedwin.tech)
-- **LinkedIn**: [Edwin Meiteikini](https://www.linkedin.com/in/edwin-meiteikini-6696a628b)
+- **LinkedIn**: [Edwin Meiteikini](https://www.linkedin.com/in/edwinmeiteikini)
 - **GitHub**: [@luke8089](https://github.com/luke8089)
 
 ## 📝 License

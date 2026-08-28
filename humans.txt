@@ -2,7 +2,7 @@
 Developer: Edwin Meiteikini
 Location: Nairobi, Kenya
 Contact: edwinmeiteikini@gmail.com
-LinkedIn: https://www.linkedin.com/in/edwin-meiteikini-6696a628b
+LinkedIn: https://www.linkedin.com/in/edwinmeiteikini
 GitHub: https://github.com/luke8089
 
 /* SITE */
